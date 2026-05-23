@@ -1,0 +1,25 @@
+<template>
+  <section class="card">
+    <div class="icon">🗑</div>
+    <h1>Task deleted</h1>
+    <RouterLink to="/" class="btn">← К списку</RouterLink>
+  </section>
+</template>
+
+<script setup>
+import { onMounted } from 'vue'
+import { RouterLink, useRoute } from 'vue-router'
+import { useTasks } from '../composables/useTasks'
+
+const route = useRoute()
+const { deleteTask } = useTasks()
+
+onMounted(() => deleteTask(route.params.id))
+</script>
+
+<style scoped>
+.card { padding: 40px 24px; text-align: center; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.icon { margin-bottom: 12px; font-size: 48px; }
+h1 { margin-bottom: 20px; color: #e53935; }
+.btn { padding: 10px 24px; background: #2196f3; color: #fff; border-radius: 6px; text-decoration: none; }
+</style>
